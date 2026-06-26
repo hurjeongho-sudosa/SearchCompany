@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SearchCompany | 기업 인텔리전스</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --glass-stroke: rgba(255, 255, 255, 0.1);
+            --indigo-glow: rgba(99, 102, 241, 0.5);
+        }
+        body {
+            background-color: #0f172a;
+            color: #e4e1ed;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            backdrop-filter: blur(12px);
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid var(--glass-stroke);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+            background: rgba(30, 41, 59, 0.8);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+        }
+        .animate-pulse-subtle {
+            animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-subtle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .5; transform: scale(0.9); }
+        }
+        .modal-enter {
+            animation: modalFadeIn 0.4s ease-out forwards;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .neon-focus:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0px 0px 8px var(--indigo-glow);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#93000a",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e4e1ed",
+                        "surface-dim": "#13131b",
+                        "tertiary": "#ffb783",
+                        "on-primary-fixed": "#07006c",
+                        "primary": "#c0c1ff",
+                        "on-tertiary-fixed": "#301400",
+                        "on-error": "#690005",
+                        "on-tertiary": "#4f2500",
+                        "on-secondary": "#490080",
+                        "outline-variant": "#464554",
+                        "on-primary-container": "#0d0096",
+                        "on-secondary-fixed-variant": "#6900b3",
+                        "tertiary-container": "#d97721",
+                        "on-tertiary-fixed-variant": "#703700",
+                        "outline": "#908fa0",
+                        "on-surface": "#e4e1ed",
+                        "primary-container": "#8083ff",
+                        "on-secondary-fixed": "#2c0051",
+                        "primary-fixed": "#e1e0ff",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "surface-container-highest": "#34343d",
+                        "surface-container-high": "#292932",
+                        "surface-container-low": "#1b1b23",
+                        "secondary-container": "#6f00be",
+                        "surface-container-lowest": "#0d0d15",
+                        "on-primary": "#1000a9",
+                        "surface-bright": "#393841",
+                        "tertiary-fixed-dim": "#ffb783",
+                        "surface-container": "#1f1f27",
+                        "inverse-on-surface": "#303038",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "secondary": "#ddb7ff",
+                        "surface": "#13131b",
+                        "surface-variant": "#34343d",
+                        "background": "#13131b",
+                        "secondary-fixed-dim": "#ddb7ff",
+                        "on-surface-variant": "#c7c4d7",
+                        "surface-tint": "#c0c1ff",
+                        "tertiary-fixed": "#ffdcc5",
+                        "on-secondary-container": "#d6a9ff",
+                        "inverse-surface": "#e4e1ed",
+                        "secondary-fixed": "#f0dbff",
+                        "inverse-primary": "#494bd6",
+                        "on-tertiary-container": "#452000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "sm": "16px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "xs": "8px",
+                        "md": "24px",
+                        "lg": "40px",
+                        "xl": "64px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Outfit"],
+                        "headline-lg": ["Outfit"],
+                        "label-md": ["Inter"],
+                        "headline-xl": ["Outfit"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="flex min-h-screen">
+<!-- Navigation Drawer -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-surface-dim/90 backdrop-blur-xl border-r border-white/10 shadow-xl flex flex-col py-8 px-6 gap-y-4 z-50 hidden md:flex" id="nav-drawer">
+<div class="mb-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">SearchCompany</h1>
+</div>
+<nav class="flex flex-col gap-y-2">
+<a class="flex items-center gap-4 px-4 py-3 text-primary font-bold border-b-2 border-primary pb-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">대시보드</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-label-md text-label-md">분석</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="business_center">business_center</span>
+<span class="font-label-md text-label-md">포트폴리오</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">설정</span>
+</a>
+</nav>
+</aside>
+<main class="flex-1 md:ml-[280px] flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface/80 backdrop-blur-md border-b border-white/10 shadow-sm flex justify-between items-center w-full px-margin-desktop py-4 max-w-full">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-primary p-2">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="search">search</span>
+<span class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">SearchCompany</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden sm:flex items-center gap-2 px-3 py-1 bg-surface-container-low rounded-full border border-white/5">
+<span class="w-2 h-2 bg-primary rounded-full animate-pulse-subtle"></span>
+<span class="font-label-sm text-on-surface-variant">연결 확인 중...</span>
+</div>
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="sensors">sensors</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-xs">JD</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="flex-1 px-margin-mobile md:px-margin-desktop py-md">
+<!-- Hero Search Section -->
+<section class="max-w-4xl mx-auto mb-lg text-center">
+<h2 class="font-headline-xl text-headline-xl mb-md">빠르고 정확한 기업 정보 분석</h2>
+<div class="relative group">
+<div class="absolute inset-y-0 left-6 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-primary" data-icon="search">search</span>
+</div>
+<input class="w-full bg-surface-container-high border border-white/10 rounded-xl py-6 pl-16 pr-32 font-body-lg text-body-lg text-on-surface neon-focus transition-all duration-300" placeholder="기업명, 기술 스택 등을 검색하세요..." type="text"/>
+<div class="absolute inset-y-3 right-3 flex items-center gap-2">
+<button class="flex items-center gap-2 px-6 h-full glass-card hover:border-primary/50 text-on-surface font-label-md rounded-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-base" data-icon="settings">settings</span>
+<span>필터</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Metrics Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-lg">
+<div class="glass-card p-md rounded-xl flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-on-surface-variant uppercase tracking-widest">총 기업 수</span>
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="domain">domain</span>
+</div>
+</div>
+<div class="font-headline-lg text-headline-lg">12,482</div>
+<div class="text-primary font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="trending_up">trending_up</span>
+                    +14% 이번 달
+                </div>
+</div>
+<div class="glass-card p-md rounded-xl flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-on-surface-variant uppercase tracking-widest">평균 매출액</span>
+<div class="p-2 bg-secondary/10 rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="monetization_on">monetization_on</span>
+</div>
+</div>
+<div class="font-headline-lg text-headline-lg">$42.8M</div>
+<div class="text-on-surface-variant font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="horizontal_rule">horizontal_rule</span>
+                    안정적 성장
+                </div>
+</div>
+<div class="glass-card p-md rounded-xl flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-on-surface-variant uppercase tracking-widest">평균 임직원 수</span>
+<div class="p-2 bg-tertiary/10 rounded-lg">
+<span class="material-symbols-outlined text-tertiary" data-icon="groups">groups</span>
+</div>
+</div>
+<div class="font-headline-lg text-headline-lg">842</div>
+<div class="text-tertiary font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="trending_down">trending_down</span>
+                    -2% 효율 변동
+                </div>
+</div>
+</section>
+<!-- Results Section -->
+<section class="mb-lg">
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-headline-md text-headline-md">상위 검색 결과</h3>
+<button class="text-primary font-label-md hover:underline">모두 보기</button>
+</div>
+<!-- Cards Container -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Company Card 1 -->
+<div class="glass-card p-md rounded-xl flex items-start gap-md cursor-pointer group" onclick="openModal()">
+<div class="w-16 h-16 rounded-xl bg-surface-container-highest flex-shrink-0 flex items-center justify-center overflow-hidden border border-white/5">
+<img alt="NeoNexus 로고" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChl-KkMB-hgcATcV-R6vn9Zjr8jM9qyRKtiiGW_3g47hw64l4wkxSlN88ivQH2s2Nm8eHuihkcsIAO_JiTIJQUFnlPXQHf7kFAhkoTvszaFeTybp753S8FYzWSzkBbh8ubKlz8cVH_29fC2LLiFIibn2js1M0VRLD0HoRAXVy6H86CZVTWA1BKdeiUxrZc-sLq77ZDaTQob4Ba8kiY2-DflEzpAhi8HIW2dofMjYaiktLZQO58u_DrRyZQy3w5nFwXsDYYkTqRwxo"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-headline-md text-on-surface group-hover:text-primary transition-colors">NeoNexus Technology</h4>
+<span class="px-3 py-1 bg-primary/10 text-primary font-label-sm rounded-full">인공지능 솔루션</span>
+</div>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">금융 예측 및 리스크 완화를 위한 엔터프라이즈급 인공지능 인프라를 제공합니다.</p>
+<div class="mt-4 flex gap-4">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-outline">매출액</span>
+<span class="font-body-md text-on-surface">$120M</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-outline">위치</span>
+<span class="font-body-md text-on-surface">Palo Alto, CA</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Company Card 2 -->
+<div class="glass-card p-md rounded-xl flex items-start gap-md cursor-pointer group">
+<div class="w-16 h-16 rounded-xl bg-surface-container-highest flex-shrink-0 flex items-center justify-center overflow-hidden border border-white/5">
+<img alt="Veridian Green 로고" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOnkowfX2-Sg_y5OBrj3INj-uaAnnl6AoqWVJ57gLuiWqZDFppJKr4H8-YsRYq2IWuq2IawYlogIqPkEXsaiQ7YKpeu6iQqUyNtXt7g7F4JvbwlQPXmbl3TBHSpKlt2T96Fk2MIEhdwFcQOUzQA5cWRxDFTzXLB-xT5ZGHXwtFPU9R7MtjZcT8xXD58o8PcFMtof7cBLfhXAN7fcXa0PbdNSJOlYC8TqDSuSJrI_R65NyfQneKrSqnUvBfu50ggmBQdr9h3JMlPtg"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-headline-md text-on-surface group-hover:text-primary transition-colors">Veridian Green</h4>
+<span class="px-3 py-1 bg-tertiary/10 text-tertiary font-label-sm rounded-full">지속 가능한 물류</span>
+</div>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">Fortune 500 기업의 제조 체인을 위한 지속 가능한 물류 및 탄소 배출권 추적 플랫폼입니다.</p>
+<div class="mt-4 flex gap-4">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-outline">매출액</span>
+<span class="font-body-md text-on-surface">$45M</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-outline">위치</span>
+<span class="font-body-md text-on-surface">Berlin, GER</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Empty State (Hidden) -->
+<section class="hidden flex flex-col items-center justify-center py-xl text-center" id="no-results">
+<div class="w-24 h-24 mb-md rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-outline" data-icon="search_off">search_off</span>
+</div>
+<h3 class="font-headline-md text-on-surface mb-xs">검색 결과 없음</h3>
+<p class="font-body-md text-on-surface-variant max-w-sm">현재 필터와 일치하는 기업을 찾을 수 없습니다. 검색어를 변경해 보세요.</p>
+</section>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-white/5 flex flex-col md:flex-row justify-between items-center px-margin-desktop py-8 w-full mt-auto gap-4">
+<div class="flex flex-col gap-1 items-center md:items-start text-center md:text-left">
+<div class="font-label-md text-label-md font-bold text-on-surface">SearchCompany 기업 정보 플랫폼</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 SearchCompany. Corporate Intelligence Suite.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-gutter">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">개인정보 처리방침</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">이용약관</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">API 문서</a>
+</div>
+</footer>
+</main>
+<!-- Company Detail Modal -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-gutter hidden" id="company-modal">
+<!-- Backdrop -->
+<div class="absolute inset-0 bg-background/80 backdrop-blur-md" onclick="closeModal()"></div>
+<!-- Modal Content -->
+<div class="relative glass-card w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-xl p-lg shadow-2xl modal-enter">
+<button class="absolute top-6 right-6 p-2 rounded-full hover:bg-white/5 text-on-surface-variant transition-colors" onclick="closeModal()">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<div class="flex flex-col md:flex-row gap-lg">
+<div class="md:w-1/3 flex flex-col gap-6">
+<div class="aspect-square rounded-2xl bg-surface-container-highest overflow-hidden border border-white/10">
+<img alt="AI 기술 이미지" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuhBRS1-FjX0Cst8ps7lA-uuMzUjDPEjBVFJbagtpMsxsebrroNqRpSP65u10RRr5gqd8gL8OyHozAlOI4ZgrYGfeLmLnAWoTm5wu-IyTtHNd7NYJ589xixefN9be5KNRvidR2pIHGmtpvpqRi47aItYZ1Dr28CVnEEAinckRAh_crxeIlhlxy-vWJ5tNYV0jE3qneqY09uNA8bIuIwl2ABUeH3_DVH8FNXRGy95WFiIWKcJfsmvzh83Ybz8rYZ_5Ih3jtCzfQt9M"/>
+</div>
+<div class="flex flex-col gap-2">
+<h2 class="font-headline-lg text-headline-lg">NeoNexus Technology</h2>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-primary/10 text-primary font-label-sm rounded-full">AI 인프라</span>
+<span class="px-3 py-1 bg-white/5 text-on-surface-variant font-label-sm rounded-full">Series C</span>
+</div>
+</div>
+</div>
+<div class="md:w-2/3 flex flex-col gap-lg">
+<div class="flex flex-col gap-3">
+<h4 class="font-label-md text-outline uppercase tracking-widest">핵심 요약</h4>
+<p class="font-body-md text-on-surface leading-relaxed">NeoNexus는 분산형 AI 컴퓨팅 분야를 선도하고 있습니다. 독점적인 'NexusCore'를 통해 기업은 데이터 프라이버시나 성능 저하 없이 에지 디바이스에서 복잡한 LLM을 실행할 수 있습니다. 2021년 Google Brain 및 DeepMind 출신 전문가들에 의해 설립되었습니다.</p>
+</div>
+<div class="grid grid-cols-2 gap-gutter">
+<div class="p-4 rounded-xl bg-surface-container-low border border-white/5">
+<span class="font-label-sm text-outline block mb-1">연간 매출액</span>
+<span class="font-headline-md text-on-surface">$120M</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low border border-white/5">
+<span class="font-label-sm text-outline block mb-1">총 임직원 수</span>
+<span class="font-headline-md text-on-surface">450+</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low border border-white/5">
+<span class="font-label-sm text-outline block mb-1">대표(CEO)</span>
+<span class="font-headline-md text-on-surface">Dr. Elara Vance</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low border border-white/5">
+<span class="font-label-sm text-outline block mb-1">추정 기업 가치</span>
+<span class="font-headline-md text-on-surface">$2.4B Est.</span>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 mt-auto">
+<button class="flex-1 h-12 primary-gradient text-white font-bold rounded-lg active:scale-[0.97] transition-transform shadow-lg shadow-primary/20">
+                        전체 리포트 다운로드
+                    </button>
+<button class="px-6 h-12 border border-white/10 hover:bg-white/5 text-on-surface font-bold rounded-lg transition-colors">
+                        관심 기업 등록
+                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+    function openModal() {
+        const modal = document.getElementById('company-modal');
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('company-modal');
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }
+
+    // Search simulation
+    const searchInput = document.querySelector('input[type="text"]');
+    const resultsGrid = document.querySelector('.grid.grid-cols-1.lg\\:grid-cols-2');
+    const emptyState = document.getElementById('no-results');
+
+    searchInput.addEventListener('input', (e) => {
+        const val = e.target.value.toLowerCase();
+        if (val === 'empty' || val === '없음') {
+            resultsGrid.classList.add('hidden');
+            emptyState.classList.remove('hidden');
+        } else {
+            resultsGrid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+        }
+    });
+</script>
+</body></html>
