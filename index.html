@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SearchCompany - Aura Intelligence 기업 분석 대시보드</title>
+    <!-- Google Fonts 탑재 (Outfit & Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Material Symbols Outlined 탑재 -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+    <style>
+      /* ========================================================
+         SearchCompany Premium Design System Stylesheet
+         Based on Aura Intelligence design specifications
+         ======================================================== */
+
+      :root {
+        /* 1. 디자인 토큰 정의 (Aura Intelligence 사양) */
+        --color-bg-dark: #13131b;                     /* Midnight Obsidian Background */
+        --color-surface-dim: #13131b;
+        --color-surface-bright: #393841;
+        --color-surface-container: #1f1f27;           /* Main Elevating Container Color */
+        --color-surface-container-low: #1b1b23;
+        --color-surface-container-high: #292932;
+        --color-surface-container-highest: #34343d;
+        --color-surface-container-lowest: #0d0d15;
+        
+        --color-primary: #c0c1ff;                     /* Primary Pastel Indigo */
+        --color-on-primary: #1000a9;
+        --color-primary-container: #8083ff;
+        --color-on-primary-container: #0d0096;
+        
+        --color-secondary: #ddb7ff;                   /* Secondary Pastel Purple */
+        --color-on-secondary: #490080;
+        --color-secondary-container: #6f00be;
+        
+        --color-tertiary: #ffb783;                    /* Tertiary Pastel Amber */
+        --color-on-tertiary: #4f2500;
+        
+        --color-on-surface: #e4e1ed;                  /* High contrast white-purple text */
+        --color-on-surface-variant: #c7c4d7;          /* Low contrast subtext */
+        
+        --color-outline: #908fa0;
+        --color-outline-variant: #464554;
+        
+        --color-error: #ffb4ab;
+        --color-error-container: #93000a;
+
+        /* 폰트 정의 */
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        --font-display: 'Outfit', var(--font-sans);
+        
+        --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-fast: all 0.15s ease;
+        
+        /* 전역 스페이싱 및 레이아웃 */
+        --sidebar-width: 280px;
+      }
+
+      /* 2. 전역 리셋 및 기본 설정 */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html, body {
+        width: 100%;
+        min-height: 100vh;
+        background-color: var(--color-bg-dark);
+        font-family: var(--font-sans);
+        color: var(--color-on-surface);
+        overflow-x: hidden;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* 스크롤바 커스텀 */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--color-bg-dark);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--color-surface-container-high);
+        border: 2px solid var(--color-bg-dark);
+        border-radius: 5px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--color-primary);
+      }
+
+      /* 3. 공통 유틸리티 스타일 */
+      .font-outfit {
+        font-family: var(--font-display);
+      }
+
+      /* Glassmorphism Surface 및 The "Glass" Stroke (빛의 굴절 시뮬레이션) */
+      .glassmorphic {
+        background: rgba(31, 31, 39, 0.65);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        /* The Glass Stroke: 상단/좌측 20%, 하단/우측 5~10% 흰색 투명도 경계선 */
+        border-top: 1px solid rgba(255, 255, 255, 0.20);
+        border-left: 1px solid rgba(255, 255, 255, 0.20);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        border-right: 1px solid rgba(255, 255, 255, 0.06);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+      }
+
+      /* 4. 고정 사이드바 레이아웃 (Navigation Drawer) */
+      .nav-sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: var(--sidebar-width);
+        background: rgba(19, 19, 27, 0.95);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-right: 1px solid var(--color-outline-variant);
+        display: flex;
+        flex-direction: column;
+        padding: 2rem 1.5rem;
+        z-index: 90;
+        transition: var(--transition-smooth);
+      }
+
+      .sidebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .brand-logo-icon {
+        font-size: 1.8rem;
+        color: var(--color-primary);
+        text-shadow: 0 0 10px rgba(192, 193, 255, 0.4);
+      }
+
+      .brand-title {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--color-on-surface);
+      }
+
+      .brand-title span {
+        background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.875rem 1.25rem;
+        border-radius: 0.5rem; /* 8px */
+        text-decoration: none;
+        color: var(--color-on-surface-variant);
+        font-family: var(--font-sans);
+        transition: var(--transition-fast);
+      }
+
+      .nav-item span.material-symbols-outlined {
+        font-size: 1.35rem;
+      }
+
+      .nav-item .nav-label {
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .nav-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--color-on-surface);
+      }
+
+      .nav-item.active {
+        background: rgba(192, 193, 255, 0.1);
+        color: var(--color-primary);
+        border-left: 3px solid var(--color-primary);
+        font-weight: 600;
+      }
+
+      /* 5. 메인 콘텐츠 프레임 */
+      .dashboard-main {
+        margin-left: var(--sidebar-width);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        transition: var(--transition-smooth);
+      }
+
+      /* 6. 탑 바 (Header) */
+      .top-bar {
+        position: sticky;
+        top: 0;
+        z-index: 80;
+        height: 70px;
+        padding: 0 3rem;
+        background: rgba(19, 19, 27, 0.8);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--color-outline-variant);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .top-bar-left {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      /* 모바일 전용 토글 버튼 및 로고 */
+      .mobile-menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--color-primary);
+        cursor: pointer;
+        padding: 0.5rem;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .mobile-menu-toggle span {
+        font-size: 1.8rem;
+      }
+
+      .logo-group-mobile {
+        display: none;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .logo-group-mobile span {
+        font-size: 1.5rem;
+      }
+
+      .logo-group-mobile .brand-title {
+        font-size: 1.25rem;
+      }
+
+      .top-bar-right {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      /* 연결 상태 지시기 */
+      .connection-status {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.375rem 0.875rem;
+        background: var(--color-surface-container-low);
+        border: 1px solid var(--color-outline-variant);
+        border-radius: 9999px; /* pill-shape */
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        color: var(--color-on-surface-variant);
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--color-outline);
+      }
+
+      .connection-status.online .status-dot {
+        background-color: #10b981;
+        box-shadow: 0 0 8px #10b981;
+        animation: pulse-green 1.8s infinite;
+      }
+
+      .connection-status.offline .status-dot {
+        background-color: var(--color-tertiary);
+        box-shadow: 0 0 8px var(--color-tertiary);
+        animation: pulse-orange 1.8s infinite;
+      }
+
+      @keyframes pulse-green {
+        0% { transform: scale(0.9); opacity: 0.7; }
+        50% { transform: scale(1.25); opacity: 1; }
+        100% { transform: scale(0.9); opacity: 0.7; }
+      }
+
+      @keyframes pulse-orange {
+        0% { transform: scale(0.9); opacity: 0.7; }
+        50% { transform: scale(1.25); opacity: 1; }
+        100% { transform: scale(0.9); opacity: 0.7; }
+      }
+
+      .icon-action-btn {
+        background: none;
+        border: none;
+        color: var(--color-on-surface-variant);
+        cursor: pointer;
+        padding: 0.5rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition-fast);
+      }
+
+      .icon-action-btn:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--color-on-surface);
+      }
+
+      .user-profile-avatar {
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 50%;
+        background: var(--color-primary-container);
+        color: var(--color-on-primary-container);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 12px;
+      }
+
+      /* 7. 실제 내용 캔버스 영역 */
+      .content-canvas {
+        flex: 1;
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 2.5rem 3rem; /* Desktop Spacing */
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+      }
+
+      /* 8. 히어로 검색 섹션 */
+      .search-section {
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .search-hero-title {
+        font-family: var(--font-display);
+        font-size: 3rem; /* 48px */
+        font-weight: 700;
+        line-height: 3.5rem; /* 56px */
+        letter-spacing: -0.02em; /* Outfit Negative Tracking */
+        margin-bottom: 1.5rem;
+        background: linear-gradient(to bottom, #ffffff, var(--color-on-surface-variant));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .search-bar-wrapper {
+        position: relative;
+        width: 100%;
+      }
+
+      .search-input-container {
+        display: flex;
+        align-items: center;
+        background: var(--color-surface-container-high);
+        border: 1px solid var(--color-outline-variant);
+        border-radius: 12px; /* Search Hero 12px radius */
+        padding: 0.5rem 1.25rem;
+        /* Persistent Indigo Glow */
+        box-shadow: 0 0 16px rgba(192, 193, 255, 0.15);
+        transition: var(--transition-smooth);
+      }
+
+      .search-input-container:focus-within {
+        border-color: var(--color-primary);
+        /* Focus neon glow */
+        box-shadow: 0 0 12px rgba(192, 193, 255, 0.4);
+        transform: translateY(-1px);
+      }
+
+      .input-search-icon {
+        font-size: 1.5rem;
+        color: var(--color-primary); /* Magnifying glass in Primary Indigo */
+        margin-right: 1rem;
+      }
+
+      .search-input-container input {
+        flex: 1;
+        background: none;
+        border: none;
+        outline: none;
+        font-family: var(--font-sans);
+        font-size: 18px; /* body-lg */
+        line-height: 28px;
+        color: var(--color-on-surface);
+        padding: 0.75rem 0;
+      }
+
+      .search-input-container input::placeholder {
+        color: var(--color-on-surface-variant);
+      }
+
+      /* 필터 토글 버튼 */
+      .filter-toggle-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 0.5rem; /* Strictly 8px */
+        padding: 0.5rem 1rem;
+        color: var(--color-on-surface);
+        font-family: var(--font-sans);
+        font-size: 12px; /* label-md */
+        font-weight: 600;
+        letter-spacing: 0.05em; /* Label +5% tracking */
+        cursor: pointer;
+        transition: var(--transition-fast);
+      }
+
+      .filter-toggle-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: var(--color-primary);
+      }
+
+      .filter-toggle-btn span.material-symbols-outlined {
+        font-size: 1.15rem;
+        transition: var(--transition-fast);
+      }
+
+      .filter-toggle-btn.active {
+        border-color: var(--color-primary);
+        background: rgba(192, 193, 255, 0.1);
+      }
+
+      .filter-toggle-btn.active span.material-symbols-outlined {
+        transform: rotate(90deg);
+        color: var(--color-primary);
+      }
+
+      /* 실시간 자동완성 추천 레이어 */
+      .suggestions-panel {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        background: var(--color-surface-container-high);
+        border: 1px solid var(--color-outline-variant);
+        border-radius: 0.5rem; /* 8px */
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        z-index: 40;
+        max-height: 280px;
+        overflow-y: auto;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: var(--transition-smooth);
+      }
+
+      .suggestions-panel.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .suggestion-item {
+        padding: 0.875rem 1.25rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        transition: var(--transition-fast);
+      }
+
+      .suggestion-item:last-child {
+        border-bottom: none;
+      }
+
+      .suggestion-item:hover {
+        background: rgba(192, 193, 255, 0.08);
+      }
+
+      .suggestion-name {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--color-on-surface);
+      }
+
+      .suggestion-category {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--color-primary);
+        background: rgba(192, 193, 255, 0.1);
+        padding: 0.15rem 0.5rem;
+        border-radius: 4px;
+      }
+
+      /* 9. 필터 패널 */
+      .filters-panel {
+        background: var(--color-surface-container-low);
+        border: 1px solid var(--color-outline-variant);
+        border-radius: 0.5rem; /* Strictly 8px */
+        padding: 1.5rem;
+        display: none;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: var(--transition-smooth);
+      }
+
+      .filters-panel.show {
+        display: block;
+        animation: slide-down 0.3s forwards cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      @keyframes slide-down {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .filters-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .filter-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .filter-group label {
+        font-family: var(--font-sans);
+        font-size: 12px; /* label-md */
+        font-weight: 600;
+        letter-spacing: 0.05em; /* +5% tracking */
+        color: var(--color-on-surface-variant);
+      }
+
+      .filter-group select {
+        background: var(--color-surface-container-high);
+        border: 1px solid var(--color-outline-variant);
+        color: var(--color-on-surface);
+        border-radius: 0.5rem; /* Strictly 8px */
+        padding: 0.625rem;
+        font-family: var(--font-sans);
+        font-size: 14px;
+        outline: none;
+        cursor: pointer;
+        transition: var(--transition-fast);
+      }
+
+      .filter-group select:focus {
+        border-color: var(--color-primary);
+        box-shadow: 0px 0px 8px rgba(192, 193, 255, 0.5);
+      }
+
+      .label-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .value-display {
+        font-family: var(--font-sans);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--color-primary);
+      }
+
+      /* 슬라이더 스타일 */
+      .filter-group input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 6px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        outline: none;
+        margin: 0.5rem 0;
+      }
+
+      .filter-group input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--color-primary);
+        cursor: pointer;
+        transition: var(--transition-fast);
+        box-shadow: 0 0 10px rgba(192, 193, 255, 0.5);
+      }
+
+      .filter-group input[type="range"]::-webkit-slider-thumb:hover {
+        transform: scale(1.2);
+      }
+
+      .range-labels {
+        display: flex;
+        justify-content: space-between;
+        font-family: var(--font-sans);
+        font-size: 11px;
+        color: var(--color-on-surface-variant);
+      }
+
+      .filter-actions {
+        display: flex;
+        justify-content: flex-end;
+        border-top: 1px solid var(--color-outline-variant);
+        padding-top: 1rem;
+      }
+
+      .btn {
+        padding: 0.625rem 1.5rem;
+        border-radius: 0.5rem; /* Strictly 8px */
+        font-family: var(--font-sans);
+        font-size: 12px; /* label-md */
+        font-weight: 600;
+        letter-spacing: 0.05em; /* +5% tracking */
+        cursor: pointer;
+        border: none;
+        outline: none;
+        transition: var(--transition-smooth);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: var(--color-on-surface-variant);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--color-on-surface);
+      }
+
+      /* 10. 통계 위젯 지표 그리드 (Metrics Bento Grid) */
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem; /* Gutter 24px */
+      }
+
+      .metric-card {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        padding: 1.25rem 1.5rem;
+        border-radius: 0.5rem; /* Strictly 8px */
+      }
+
+      .metric-icon {
+        width: 3.25rem;
+        height: 3.25rem;
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 0.5rem; /* Strictly 8px */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .metric-icon span {
+        font-size: 1.8rem;
+      }
+
+      /* 카테고리별 틴트 효과 */
+      .metric-icon.primary-tint { color: var(--color-primary); }
+      .metric-icon.secondary-tint { color: var(--color-secondary); }
+      .metric-icon.tertiary-tint { color: var(--color-tertiary); }
+
+      .metric-info h3 {
+        font-family: var(--font-display);
+        font-size: 2rem; /* 32px (headline-lg) */
+        font-weight: 600;
+        line-height: 2.5rem;
+        color: var(--color-on-surface);
+        letter-spacing: -0.01em; /* -1% tracking */
+      }
+
+      .metric-info p {
+        font-family: var(--font-sans);
+        font-size: 12px; /* label-md */
+        font-weight: 600;
+        letter-spacing: 0.05em; /* +5% tracking */
+        color: var(--color-on-surface-variant);
+      }
+
+      /* 11. 기업 목록 그리드 및 카드 */
+      .results-section {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .companies-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 1.5rem; /* Gutter 24px */
+      }
+
+      .company-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        padding: 1.5rem;
+        border-radius: 0.5rem; /* Strictly 8px */
+        cursor: pointer;
+      }
+
+      .company-card:hover {
+        transform: translateY(-4px);
+        border-top-color: rgba(192, 193, 255, 0.4);
+        border-left-color: rgba(192, 193, 255, 0.4);
+        background: rgba(31, 31, 39, 0.8);
+      }
+
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .company-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .company-meta h2 {
+        font-family: var(--font-display);
+        font-size: 1.5rem; /* 24px (headline-md) */
+        font-weight: 600;
+        color: var(--color-on-surface);
+      }
+
+      .category-tag {
+        font-family: var(--font-sans);
+        font-size: 11px; /* label-sm */
+        font-weight: 500;
+        color: var(--color-primary);
+        background: rgba(192, 193, 255, 0.1);
+        padding: 0.2rem 0.5rem;
+        border-radius: 9999px; /* Chip full rounded */
+        width: fit-content;
+        border: 1px solid rgba(192, 193, 255, 0.15);
+      }
+
+      .card-logo-placeholder {
+        width: 2.75rem;
+        height: 2.75rem;
+        flex-shrink: 0;
+      }
+
+      .company-brief {
+        font-family: var(--font-sans);
+        font-size: 14px; /* body-sm */
+        color: var(--color-on-surface-variant);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        height: 2.5rem;
+        line-height: 1.25rem;
+      }
+
+      .card-bottom-metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding-top: 1rem;
+      }
+
+      .sub-metric {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+
+      .sub-metric-label {
+        font-family: var(--font-sans);
+        font-size: 11px; /* label-sm */
+        color: var(--color-on-surface-variant);
+      }
+
+      .sub-metric-val {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      /* 12. 공백 상태 (Empty State) */
+      .empty-state {
+        width: 100%;
+        padding: 5rem 2rem;
+        text-align: center;
+        background: var(--color-surface-container-low);
+        border: 1px dashed var(--color-outline-variant);
+        border-radius: 0.5rem; /* Strictly 8px */
+      }
+
+      .empty-icon {
+        color: var(--color-outline);
+        margin-bottom: 1rem;
+      }
+
+      .empty-icon span {
+        font-size: 3rem;
+      }
+
+      .empty-state h3 {
+        font-family: var(--font-display);
+        font-size: 1.5rem; /* 24px (headline-md) */
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--color-on-surface);
+      }
+
+      .empty-state p {
+        font-family: var(--font-sans);
+        font-size: 14px; /* body-sm */
+        color: var(--color-on-surface-variant);
+      }
+
+      /* 13. 상세정보 모달 다이얼로그 (Glassmorphic Modal) */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(13, 13, 21, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+        padding: 2.5rem;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition-smooth);
+      }
+
+      .modal-backdrop.show {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .modal-content {
+        position: relative;
+        width: 100%;
+        max-width: 850px;
+        border-radius: 0.5rem; /* 8px corners per shape rule */
+        padding: 2.5rem;
+        max-height: 90vh;
+        overflow-y: auto;
+        transform: scale(0.95);
+        transition: var(--transition-smooth);
+      }
+
+      .modal-backdrop.show .modal-content {
+        transform: scale(1);
+      }
+
+      .modal-close-btn {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: var(--color-on-surface-variant);
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--transition-fast);
+        z-index: 10;
+      }
+
+      .modal-close-btn:hover {
+        background: rgba(255, 255, 255, 0.10);
+        color: var(--color-on-surface);
+        border-color: var(--color-primary);
+      }
+
+      .modal-close-btn span {
+        font-size: 1.25rem;
+      }
+
+      .modal-layout {
+        display: flex;
+        gap: 2.5rem;
+      }
+
+      .modal-sidebar {
+        width: 30%;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .modal-logo-container {
+        width: 100%;
+        aspect-ratio: 1;
+        background: var(--color-surface-container-highest);
+        border-radius: 0.5rem; /* 8px */
+        border: 1px solid var(--color-outline-variant);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .modal-main-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .modal-main-meta h2 {
+        font-family: var(--font-display);
+        font-size: 1.5rem; /* 24px (headline-md) */
+        font-weight: 600;
+        line-height: 2rem;
+        color: var(--color-on-surface);
+      }
+
+      .category-badge {
+        display: inline-block;
+        font-family: var(--font-sans);
+        font-size: 11px; /* label-sm */
+        font-weight: 600;
+        color: var(--color-primary);
+        background: rgba(192, 193, 255, 0.1);
+        border: 1px solid rgba(192, 193, 255, 0.2);
+        padding: 0.25rem 0.625rem;
+        border-radius: 9999px; /* Chip full rounded */
+        width: fit-content;
+      }
+
+      .modal-details {
+        width: 70%;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .modal-summary-box {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .modal-summary-box h4 {
+        font-family: var(--font-sans);
+        font-size: 12px; /* label-md */
+        font-weight: 600;
+        letter-spacing: 0.05em; /* +5% tracking */
+        color: var(--color-outline);
+        text-transform: uppercase;
+      }
+
+      .modal-description {
+        font-family: var(--font-sans);
+        font-size: 14px; /* body-sm */
+        color: var(--color-on-surface);
+        line-height: 1.6;
+      }
+
+      /* 세부 정보 그리드 */
+      .detail-info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+
+      .info-item {
+        background: var(--color-surface-container-low);
+        border: 1px solid var(--color-outline-variant);
+        border-radius: 0.5rem; /* 8px */
+        padding: 0.875rem 1.15rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .info-item.highlight-indigo {
+        border-color: rgba(192, 193, 255, 0.3);
+        background: rgba(192, 193, 255, 0.03);
+      }
+
+      .info-item.highlight-purple {
+        border-color: rgba(221, 183, 255, 0.3);
+        background: rgba(221, 183, 255, 0.03);
+      }
+
+      .info-label {
+        font-family: var(--font-sans);
+        font-size: 11px; /* label-sm */
+        color: var(--color-on-surface-variant);
+      }
+
+      .info-value {
+        font-family: var(--font-sans);
+        font-size: 14px; /* body-sm */
+        font-weight: 500;
+      }
+
+      .info-item.highlight-indigo .info-value {
+        color: var(--color-primary);
+        font-weight: 700;
+      }
+
+      .info-item.highlight-purple .info-value {
+        color: var(--color-secondary);
+        font-weight: 700;
+      }
+
+      .site-link {
+        color: var(--color-primary);
+        text-decoration: none;
+      }
+
+      .site-link:hover {
+        text-decoration: underline;
+      }
+
+      /* 주소 행 */
+      .address-section {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: var(--color-surface-container-lowest);
+        border: 1px dashed var(--color-outline-variant);
+        border-radius: 0.5rem; /* 8px */
+        padding: 0.875rem 1.15rem;
+      }
+
+      .address-icon {
+        font-size: 1.25rem;
+        color: var(--color-on-surface-variant);
+        flex-shrink: 0;
+      }
+
+      .address-text {
+        font-family: var(--font-sans);
+        font-size: 14px; /* body-sm */
+        color: var(--color-on-surface-variant);
+      }
+
+      /* 14. 하단 저작권 (Footer) */
+      .main-footer {
+        background: var(--color-surface-container-lowest);
+        border-top: 1px solid var(--color-outline-variant);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 2rem 3rem;
+        width: 100%;
+        margin-top: auto;
+      }
+
+      .footer-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .footer-title {
+        font-family: var(--font-sans);
+        font-size: 12px; /* label-md */
+        font-weight: 600;
+        letter-spacing: 0.05em; /* +5% tracking */
+        color: var(--color-on-surface);
+      }
+
+      .footer-copyright {
+        font-family: var(--font-sans);
+        font-size: 11px; /* label-sm */
+        color: var(--color-on-surface-variant);
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      .footer-links a {
+        font-family: var(--font-sans);
+        font-size: 11px; /* label-sm */
+        color: var(--color-on-surface-variant);
+        text-decoration: none;
+        transition: var(--transition-fast);
+      }
+
+      .footer-links a:hover {
+        color: var(--color-primary);
+      }
+
+      /* 15. 미디어 쿼리 반응형 처리 */
+      @media (max-width: 1024px) {
+        .content-canvas {
+          padding: 2rem 2rem;
+        }
+        .top-bar {
+          padding: 0 2rem;
+        }
+        .main-footer {
+          padding: 2rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        /* 고정 사이드바를 숨기고 모바일 Drawer로 교체 */
+        .nav-sidebar {
+          left: calc(-1 * var(--sidebar-width));
+        }
+        
+        .nav-sidebar.open {
+          left: 0;
+          box-shadow: 10px 0 40px rgba(0, 0, 0, 0.8);
+        }
+        
+        .dashboard-main {
+          margin-left: 0;
+        }
+        
+        .mobile-menu-toggle {
+          display: flex;
+        }
+        
+        .logo-group-mobile {
+          display: flex;
+        }
+        
+        .content-canvas {
+          padding: 1.5rem 1rem;
+          gap: 1.5rem;
+        }
+        
+        .top-bar {
+          padding: 0 1rem;
+        }
+        
+        .search-hero-title {
+          font-size: 2.25rem;
+          line-height: 2.75rem;
+        }
+        
+        .search-input-container input {
+          font-size: 16px;
+        }
+        
+        .modal-layout {
+          flex-direction: column;
+          gap: 1.5rem;
+        }
+        
+        .modal-sidebar {
+          width: 100%;
+          align-items: center;
+          text-align: center;
+        }
+        
+        .modal-logo-container {
+          width: 100px;
+        }
+        
+        .modal-details {
+          width: 100%;
+        }
+        
+        .detail-info-grid {
+          grid-template-columns: 1fr;
+        }
+        
+        .main-footer {
+          flex-direction: column;
+          gap: 1.5rem;
+          text-align: center;
+          padding: 1.5rem 1rem;
+        }
+        
+        .footer-links {
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <!-- 1. 사이드바 (Navigation Drawer) -->
+      <aside class="nav-sidebar" id="navDrawer">
+        <div class="sidebar-brand">
+          <span class="material-symbols-outlined brand-logo-icon">search_insights</span>
+          <h1 class="brand-title">Search<span>Company</span></h1>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="nav-item active" href="#">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="nav-label">대시보드</span>
+          </a>
+          <a class="nav-item" href="#">
+            <span class="material-symbols-outlined">monitoring</span>
+            <span class="nav-label">분석</span>
+          </a>
+          <a class="nav-item" href="#">
+            <span class="material-symbols-outlined">business_center</span>
+            <span class="nav-label">포트폴리오</span>
+          </a>
+          <a class="nav-item" href="#">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="nav-label">설정</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- 2. 메인 콘텐츠 영역 (Fluid-Fixed Hybrid Grid) -->
+      <main class="dashboard-main" id="mainContent">
+        <!-- 상단 고정 헤더 (Top Bar) -->
+        <header class="top-bar">
+          <div class="top-bar-left">
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" title="메뉴 열기">
+              <span class="material-symbols-outlined">menu</span>
+            </button>
+            <div class="logo-group-mobile">
+              <span class="material-symbols-outlined text-primary">search_insights</span>
+              <h1 class="brand-title">Search<span>Company</span></h1>
+            </div>
+          </div>
+          <div class="top-bar-right">
+            <!-- 데이터베이스 연결 표시 배지 -->
+            <div class="connection-status offline" id="connectionStatus">
+              <span class="status-dot"></span>
+              <span class="status-text" id="connectionStatusText">로컬 Mock 데이터베이스</span>
+            </div>
+            <button class="icon-action-btn" title="알림">
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <div class="user-profile-avatar" title="내 정보">JD</div>
+          </div>
+        </header>
+
+        <!-- 실제 데이터 및 검색 캔버스 영역 -->
+        <div class="content-canvas">
+          <!-- 히어로 검색 영역 (Hero Search Section) -->
+          <section class="search-section">
+            <h2 class="search-hero-title">빠르고 정확한 기업 정보 분석</h2>
+            <div class="search-bar-wrapper">
+              <div class="search-input-container">
+                <span class="material-symbols-outlined input-search-icon">search</span>
+                <input type="text" id="searchInput" placeholder="기업명, 기술 스택 등을 검색하세요..." autocomplete="off" />
+                <button class="filter-toggle-btn" id="filterToggleBtn" title="고급 필터">
+                  <span class="material-symbols-outlined">settings</span>
+                  <span>필터</span>
+                </button>
+              </div>
+              
+              <!-- 실시간 추천/자동완성 패널 -->
+              <div class="suggestions-panel" id="suggestionsPanel"></div>
+            </div>
+          </section>
+
+          <!-- 고급 다이나믹 필터 패널 (기본 숨김, 애니메이션 처리) -->
+          <section class="filters-panel" id="filtersPanel">
+            <div class="filters-grid">
+              <!-- 1) 업종 대분류 필터 -->
+              <div class="filter-group">
+                <label for="categoryFilter">업종 분류</label>
+                <select id="categoryFilter">
+                  <option value="">전체 업종</option>
+                </select>
+              </div>
+
+              <!-- 2) 매출액 슬라이더 필터 -->
+              <div class="filter-group">
+                <div class="label-row">
+                  <label>최소 매출액</label>
+                  <span class="value-display" id="revenueVal">전체</span>
+                </div>
+                <input type="range" id="revenueFilter" min="0" max="40000000000" step="1000000000" value="0" />
+                <div class="range-labels">
+                  <span>0원</span>
+                  <span>400억</span>
+                </div>
+              </div>
+
+              <!-- 3) 직원 수 슬라이더 필터 -->
+              <div class="filter-group">
+                <div class="label-row">
+                  <label>최소 임직원 수</label>
+                  <span class="value-display" id="employeesVal">전체</span>
+                </div>
+                <input type="range" id="employeesFilter" min="0" max="300" step="10" value="0" />
+                <div class="range-labels">
+                  <span>0명</span>
+                  <span>300명 이상</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 필터 제어 버튼 액션 행 -->
+            <div class="filter-actions">
+              <button class="btn btn-secondary" id="resetFiltersBtn">필터 초기화</button>
+            </div>
+          </section>
+
+          <!-- 미니 요약 지표 위젯 통계 카드 (Dashboard Metrics) -->
+          <section class="metrics-grid">
+            <div class="metric-card glassmorphic">
+              <div class="metric-icon primary-tint">
+                <span class="material-symbols-outlined">domain</span>
+              </div>
+              <div class="metric-info">
+                <h3 id="statTotalCompanies">0개</h3>
+                <p>총 기업 수</p>
+              </div>
+            </div>
+            <div class="metric-card glassmorphic">
+              <div class="metric-icon secondary-tint">
+                <span class="material-symbols-outlined">monetization_on</span>
+              </div>
+              <div class="metric-info">
+                <h3 id="statAvgRevenue">0원</h3>
+                <p>평균 매출액</p>
+              </div>
+            </div>
+            <div class="metric-card glassmorphic">
+              <div class="metric-icon tertiary-tint">
+                <span class="material-symbols-outlined">groups</span>
+              </div>
+              <div class="metric-info">
+                <h3 id="statAvgEmployees">0명</h3>
+                <p>평균 임직원 수</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 기업 목록 카드 그리드 -->
+          <section class="results-section">
+            <div class="companies-grid" id="companiesGrid">
+              <!-- JS 동적 로드 영역 -->
+            </div>
+            
+            <!-- 검색 결과가 없을 때의 Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+              <div class="empty-icon">
+                <span class="material-symbols-outlined">search_off</span>
+              </div>
+              <h3>일치하는 기업 정보가 없습니다</h3>
+              <p>검색 키워드 또는 필터 범위 설정을 조정해 보세요.</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+          <div class="footer-info">
+            <div class="footer-title">SearchCompany 기업 정보 플랫폼</div>
+            <p class="footer-copyright">© 2024 SearchCompany. Corporate Intelligence Suite.</p>
+          </div>
+          <div class="footer-links">
+            <a href="#">개인정보 처리방침</a>
+            <a href="#">이용약관</a>
+            <a href="#">API 문서</a>
+          </div>
+        </footer>
+      </main>
+
+      <!-- 3. 기업 상세 모달 다이얼로그 (Glassmorphic Modal) -->
+      <div class="modal-backdrop" id="companyModal">
+        <div class="modal-content glassmorphic">
+          <button class="modal-close-btn" id="modalCloseBtn" title="닫기">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+          
+          <div class="modal-layout">
+            <div class="modal-sidebar">
+              <div class="modal-logo-container" id="modalLogo">🏢</div>
+              <div class="modal-main-meta">
+                <h2 id="modalCompanyName">네오넥서스 테크놀로지</h2>
+                <span class="category-badge" id="modalCompanyCategory">인공지능 솔루션</span>
+              </div>
+            </div>
+
+            <div class="modal-details">
+              <div class="modal-summary-box">
+                <h4>핵심 요약</h4>
+                <p class="modal-description" id="modalCompanyDesc">기업 세부 설명 정보가 들어오는 영역입니다.</p>
+              </div>
+              
+              <div class="detail-info-grid">
+                <div class="info-item">
+                  <span class="info-label">대표자명</span>
+                  <span class="info-value" id="modalCompanyRep">김태우</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">사업자등록번호</span>
+                  <span class="info-value" id="modalCompanyRegNum">000-00-00000</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">설립일자</span>
+                  <span class="info-value" id="modalCompanyFounded">2026-06-26</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">공식 웹사이트</span>
+                  <a href="#" target="_blank" class="info-value site-link" id="modalCompanyWeb">바로가기</a>
+                </div>
+                <div class="info-item highlight-indigo">
+                  <span class="info-label">연간 매출 규모</span>
+                  <span class="info-value font-outfit" id="modalCompanyRevenue">0원</span>
+                </div>
+                <div class="info-item highlight-purple">
+                  <span class="info-label">임직원 규모</span>
+                  <span class="info-value font-outfit" id="modalCompanyEmployees">0명</span>
+                </div>
+              </div>
+
+              <!-- 세부 주소 정보 -->
+              <div class="address-section">
+                <span class="material-symbols-outlined address-icon">location_on</span>
+                <span class="address-text" id="modalCompanyAddress">회사 상세 소재지 주소</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         SearchCompany Standalone Logic Block
+         Includes Offline Mock DB, formatting helpers, SVG engines,
+         and rich UI event listeners without any network imports.
+         ======================================================== -->
+    <script>
+      // 1. 고품질 오프라인 Mock 데이터베이스
+      const MOCK_COMPANIES = [
+        {
+          id: "11111111-1111-1111-1111-111111111111",
+          name: "네오넥서스 테크놀로지",
+          registration_number: "120-81-12345",
+          representative: "김태우",
+          category: "인공지능 및 빅데이터 솔루션 개발",
+          revenue: 15400000000, // 154억
+          employees: 142,
+          address: "서울특별시 강남구 테헤란로 419, 타워 10층",
+          founded_date: "2018-04-12",
+          description: "네오넥서스는 최첨단 생성형 AI 모델과 맞춤형 엔터프라이즈 데이터 엔지니어링 솔루션을 제공하는 혁신 IT 선두 기업입니다.",
+          website: "https://example.com/neonexus"
+        },
+        {
+          id: "22222222-2222-2222-2222-222222222222",
+          name: "그린에코 에너텍",
+          registration_number: "214-86-98765",
+          representative: "박소희",
+          category: "친환경 및 태양광 에너지 부품 제조",
+          revenue: 32000000000, // 320억
+          employees: 210,
+          address: "경기도 성남시 분당구 판교역로 152",
+          founded_date: "2015-09-21",
+          description: "지속 가능한 미래를 위해 고효율 친환경 재생 에너지 장비와 ESS 솔루션을 지속적으로 혁신하고 개발해 나가는 탄소중립 파트너입니다.",
+          website: "https://example.com/greeneco"
+        },
+        {
+          id: "33333333-3333-3333-3333-333333333333",
+          name: "블루웨이브 로지스틱스",
+          registration_number: "504-81-04321",
+          representative: "이재철",
+          category: "스마트 풀필먼트 및 물류 자동화",
+          revenue: 8900000000, // 89억
+          employees: 68,
+          address: "인천광역시 중구 공항동로 112번길 42",
+          founded_date: "2021-11-05",
+          description: "IoT 및 자율 주행 로봇 기반의 물류 트래킹 및 첨단 스마트 풀필먼트 센터 통합 대시보드 관리 솔루션을 운영하고 있는 차세대 유통 기업입니다.",
+          website: "https://example.com/bluewave"
+        },
+        {
+          id: "44444444-4444-4444-4444-444444444444",
+          name: "하이퍼큐브 크리에이티브",
+          registration_number: "105-87-11111",
+          representative: "최윤아",
+          category: "모바일 게임 및 가상 현실(VR) 게임 제작",
+          revenue: 4500000000, // 45억
+          employees: 35,
+          address: "서울특별시 마포구 월드컵북로 396, 누리꿈스퀘어",
+          founded_date: "2022-03-15",
+          description: "가상 세계와 현실의 경계를 지우는 독창적인 세계관의 모바일 서브컬처 및 혼합현실 캐주얼 게임을 설계하는 디자인 중심의 게임 스튜디오입니다.",
+          website: "https://example.com/hypercube"
+        }
+      ];
+
+      // 2. 통합 검색 인터페이스 함수
+      function searchCompanies({ keyword = '', category = '', revenueMin = 0, employeesMin = 0 } = {}) {
+        return new Promise((resolve) => {
+          // 마이크로 UI 애니메이션 체감을 위해 100ms 지연 추가
+          setTimeout(() => {
+            const filtered = MOCK_COMPANIES.filter(company => {
+              // 1) 키워드 매칭 (이름 또는 업종)
+              const matchKeyword = !keyword || 
+                company.name.toLowerCase().includes(keyword.toLowerCase()) || 
+                company.category.toLowerCase().includes(keyword.toLowerCase());
+
+              // 2) 카테고리 셀렉터 매칭
+              const matchCategory = !category || company.category === category;
+
+              // 3) 최소 매출액 필터링
+              const matchRevenue = company.revenue >= revenueMin;
+
+              // 4) 최소 직원수 필터링
+              const matchEmployees = company.employees >= employeesMin;
+
+              return matchKeyword && matchCategory && matchRevenue && matchEmployees;
+            });
+
+            resolve(filtered);
+          }, 100);
+        });
+      }
+
+      function getCompanyById(id) {
+        return new Promise((resolve) => {
+          const company = MOCK_COMPANIES.find(c => c.id === id);
+          resolve(company || null);
+        });
+      }
+
+      function getCategories() {
+        return new Promise((resolve) => {
+          const unique = [...new Set(MOCK_COMPANIES.map(c => c.category))];
+          resolve(unique);
+        });
+      }
+
+      // ========================================================
+      // 유틸리티 함수 (금액 및 단어 포맷팅)
+      // ========================================================
+
+      /**
+       * 숫자를 한국어 금액 표현(억/천만 단위)으로 변환하는 고급 포맷터
+       */
+      function formatKoreanCurrency(value) {
+        if (value === 0) return '0원';
+        
+        const uk = Math.floor(value / 100000000);
+        const remain = value % 100000000;
+        const chunMan = Math.floor(remain / 10000000);
+        
+        let result = '';
+        if (uk > 0) {
+          result += `${uk}억`;
+        }
+        if (chunMan > 0) {
+          result += ` ${chunMan}천만`;
+        }
+        return `${result.trim()} 원`;
+      }
+
+      /**
+       * 숫자에 세 자리 천 단위 컴마 추가
+       */
+      function formatNumberWithCommas(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      }
+
+      /**
+       * 기업 카테고리별 프리미엄 다이내믹 SVG 로고 생성기 (Aura Intelligence 팔레트 튜닝)
+       */
+      function generateCompanyLogoSVG(category, name) {
+        const firstLetter = name ? name.trim().charAt(0) : 'C';
+        
+        if (category.includes('인공지능') || category.includes('AI')) {
+          return `
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%; display:block;">
+              <defs>
+                <linearGradient id="aiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#c0c1ff" />
+                  <stop offset="100%" stop-color="#ddb7ff" />
+                </linearGradient>
+              </defs>
+              <rect width="40" height="40" rx="8" fill="url(#aiGrad)" />
+              <circle cx="20" cy="20" r="10" stroke="rgba(16,0,169,0.15)" stroke-width="1.5" />
+              <path d="M15 15L25 25M25 15L15 25" stroke="#1000a9" stroke-width="2" stroke-linecap="round" />
+              <circle cx="20" cy="20" r="4.5" fill="#1000a9" />
+            </svg>
+          `;
+        }
+        
+        if (category.includes('에너지') || category.includes('친환경')) {
+          return `
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%; display:block;">
+              <defs>
+                <linearGradient id="ecoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#a7f3d0" />
+                  <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+              </defs>
+              <rect width="40" height="40" rx="8" fill="url(#ecoGrad)" />
+              <path d="M20 10C20 10 14 16 14 22C14 25.5 17 28.5 20 29.5C23 28.5 26 25.5 26 22C26 16 20 10 20 10Z" fill="rgba(255,255,255,0.25)" />
+              <path d="M20 13V27" stroke="#047857" stroke-width="2" stroke-linecap="round" />
+              <path d="M20 18C22 18 23.5 16.5 24 15.5" stroke="#047857" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          `;
+        }
+        
+        if (category.includes('로지스틱스') || category.includes('물류')) {
+          return `
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%; display:block;">
+              <defs>
+                <linearGradient id="shipGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffb783" />
+                  <stop offset="100%" stop-color="#ddb7ff" />
+                </linearGradient>
+              </defs>
+              <rect width="40" height="40" rx="8" fill="url(#shipGrad)" />
+              <path d="M12 17H28V26C28 27.1 27.1 28 26 28H14C12.9 28 12 27.1 12 26V17Z" fill="rgba(79,37,0,0.15)" />
+              <path d="M11 17L20 12L29 17" stroke="#4f2500" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M16 22H24" stroke="#4f2500" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          `;
+        }
+        
+        if (category.includes('게임') || category.includes('VR')) {
+          return `
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%; display:block;">
+              <defs>
+                <linearGradient id="gameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffdcc5" />
+                  <stop offset="100%" stop-color="#ffb783" />
+                </linearGradient>
+              </defs>
+              <rect width="40" height="40" rx="8" fill="url(#gameGrad)" />
+              <rect x="11" y="15" width="18" height="11" rx="3" fill="rgba(255,255,255,0.25)" stroke="#452000" stroke-width="2" />
+              <circle cx="15" cy="20.5" r="1.5" fill="#452000" />
+              <circle cx="23" cy="20.5" r="1" fill="#452000" />
+              <circle cx="25" cy="19.5" r="1" fill="#452000" />
+            </svg>
+          `;
+        }
+        
+        // 기본 텍스트 이니셜 엠블럼 (Aura Midnight 스타일 통합)
+        return `
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%; display:block;">
+            <defs>
+              <linearGradient id="defGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#34343d" />
+                <stop offset="100%" stop-color="#1f1f27" />
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="8" fill="url(#defGrad)" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+            <text x="20" y="25" fill="#e4e1ed" font-family="'Outfit', sans-serif" font-size="16" font-weight="700" text-anchor="middle">${firstLetter}</text>
+          </svg>
+        `;
+      }
+
+      // ========================================================
+      // DOM 요소 객체 캐싱
+      // ========================================================
+      const elStatus = document.getElementById('connectionStatus');
+      const elStatusText = document.getElementById('connectionStatusText');
+
+      const elSearchInput = document.getElementById('searchInput');
+      const elFilterToggleBtn = document.getElementById('filterToggleBtn');
+      const elFiltersPanel = document.getElementById('filtersPanel');
+      const elSuggestionsPanel = document.getElementById('suggestionsPanel');
+
+      const elCategoryFilter = document.getElementById('categoryFilter');
+      const elRevenueFilter = document.getElementById('revenueFilter');
+      const elRevenueVal = document.getElementById('revenueVal');
+      const elEmployeesFilter = document.getElementById('employeesFilter');
+      const elEmployeesVal = document.getElementById('employeesVal');
+      const elResetFiltersBtn = document.getElementById('resetFiltersBtn');
+
+      const elCompaniesGrid = document.getElementById('companiesGrid');
+      const elEmptyState = document.getElementById('emptyState');
+
+      // 통계 지표 카드들
+      const elStatTotal = document.getElementById('statTotalCompanies');
+      const elStatAvgRevenue = document.getElementById('statAvgRevenue');
+      const elStatAvgEmployees = document.getElementById('statAvgEmployees');
+
+      // 상세 정보 모달창들
+      const elCompanyModal = document.getElementById('companyModal');
+      const elModalCloseBtn = document.getElementById('modalCloseBtn');
+      const elModalLogo = document.getElementById('modalLogo');
+      const elModalName = document.getElementById('modalCompanyName');
+      const elModalCategory = document.getElementById('modalCompanyCategory');
+      const elModalDesc = document.getElementById('modalCompanyDesc');
+      const elModalRep = document.getElementById('modalCompanyRep');
+      const elModalRegNum = document.getElementById('modalCompanyRegNum');
+      const elModalFounded = document.getElementById('modalCompanyFounded');
+      const elModalWeb = document.getElementById('modalCompanyWeb');
+      const elModalRevenue = document.getElementById('modalCompanyRevenue');
+      const elModalEmployees = document.getElementById('modalCompanyEmployees');
+      const elModalAddress = document.getElementById('modalCompanyAddress');
+
+      // 모바일 레이아웃 제어 엘리먼트
+      const elMobileMenuToggle = document.getElementById('mobileMenuToggle');
+      const elNavDrawer = document.getElementById('navDrawer');
+
+
+      // ========================================================
+      // 비즈니스 렌더링 및 제어 로직
+      // ========================================================
+
+      // 1. 검색 필터 카테고리 셀렉터 항목 채우기
+      async function initializeCategories() {
+        const categories = await getCategories();
+        categories.forEach(cat => {
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = cat;
+          elCategoryFilter.appendChild(opt);
+        });
+      }
+
+      // 2. 미니 통계 지표 위젯 계산 및 렌더링
+      function updateMetrics(companies) {
+        const total = companies.length;
+        elStatTotal.textContent = `${total}개`;
+
+        if (total === 0) {
+          elStatAvgRevenue.textContent = '0원';
+          elStatAvgEmployees.textContent = '0명';
+          return;
+        }
+
+        const sumRevenue = companies.reduce((acc, c) => acc + (c.revenue || 0), 0);
+        const sumEmployees = companies.reduce((acc, c) => acc + (c.employees || 0), 0);
+
+        const avgRevenue = Math.round(sumRevenue / total);
+        const avgEmployees = Math.round(sumEmployees / total);
+
+        elStatAvgRevenue.textContent = formatKoreanCurrency(avgRevenue);
+        elStatAvgEmployees.textContent = `${formatNumberWithCommas(avgEmployees)}명`;
+      }
+
+      // 3. 기업 목록 카드들 렌더링
+      function renderCompanyCards(companies) {
+        elCompaniesGrid.innerHTML = '';
+
+        if (companies.length === 0) {
+          elCompaniesGrid.style.display = 'none';
+          elEmptyState.style.display = 'block';
+          return;
+        }
+
+        elCompaniesGrid.style.display = 'grid';
+        elEmptyState.style.display = 'none';
+
+        companies.forEach(company => {
+          const card = document.createElement('div');
+          card.className = 'company-card glassmorphic';
+          card.setAttribute('data-id', company.id);
+
+          const logoSVG = generateCompanyLogoSVG(company.category, company.name);
+
+          card.innerHTML = `
+            <div class="card-top">
+              <div class="company-meta">
+                <span class="category-tag">${company.category.split(' ')[0]}</span>
+                <h2>${company.name}</h2>
+              </div>
+              <div class="card-logo-placeholder">${logoSVG}</div>
+            </div>
+            <p class="company-brief">${company.description}</p>
+            <div class="card-bottom-metrics">
+              <div class="sub-metric">
+                <span class="sub-metric-label">연 매출</span>
+                <span class="sub-metric-val font-outfit" style="color: var(--color-primary);">${formatKoreanCurrency(company.revenue)}</span>
+              </div>
+              <div class="sub-metric">
+                <span class="sub-metric-label">임직원</span>
+                <span class="sub-metric-val font-outfit" style="color: var(--color-on-surface);">${company.employees}명</span>
+              </div>
+            </div>
+          `;
+
+          // 카드 선택 시 상세 정보 모달 활성화 연동
+          card.addEventListener('click', () => openCompanyDetail(company.id));
+          elCompaniesGrid.appendChild(card);
+        });
+      }
+
+      // 4. 통합 검색 실행 (모든 조건 디바운싱 없이 실시간 매칭)
+      async function performSearch() {
+        const keyword = elSearchInput.value.trim();
+        const category = elCategoryFilter.value;
+        const revenueMin = parseInt(elRevenueFilter.value, 10);
+        const employeesMin = parseInt(elEmployeesFilter.value, 10);
+
+        const results = await searchCompanies({
+          keyword,
+          category,
+          revenueMin,
+          employeesMin
+        });
+
+        renderCompanyCards(results);
+        updateMetrics(results);
+      }
+
+      // 5. 실시간 자동완성 추천 드롭다운 패널 제어
+      async function updateSuggestions() {
+        const query = elSearchInput.value.trim();
+        if (query.length < 1) {
+          elSuggestionsPanel.classList.remove('show');
+          return;
+        }
+
+        // 전체 검색 조건에서 검색어만 매칭
+        const matching = await searchCompanies({ keyword: query });
+        
+        if (matching.length === 0) {
+          elSuggestionsPanel.classList.remove('show');
+          return;
+        }
+
+        elSuggestionsPanel.innerHTML = '';
+        
+        // 추천 항목은 최대 5개까지만 노출해 가독성 극대화
+        matching.slice(0, 5).forEach(company => {
+          const item = document.createElement('div');
+          item.className = 'suggestion-item';
+          item.innerHTML = `
+            <span class="suggestion-name">${company.name}</span>
+            <span class="suggestion-category">${company.category.split(' ')[0]}</span>
+          `;
+
+          item.addEventListener('click', (e) => {
+            e.stopPropagation(); // 부모 컨테이너 전파 차단
+            elSearchInput.value = company.name;
+            elSuggestionsPanel.classList.remove('show');
+            performSearch();
+          });
+
+          elSuggestionsPanel.appendChild(item);
+        });
+
+        elSuggestionsPanel.classList.add('show');
+      }
+
+      // 6. 특정 기업 정보 모달 활성화 및 내용 매핑
+      async function openCompanyDetail(id) {
+        const company = await getCompanyById(id);
+        if (!company) return;
+
+        const logoSVG = generateCompanyLogoSVG(company.category, company.name);
+
+        elModalLogo.innerHTML = logoSVG;
+        elModalName.textContent = company.name;
+        elModalCategory.textContent = company.category;
+        elModalDesc.textContent = company.description;
+        elModalRep.textContent = company.representative;
+        elModalRegNum.textContent = company.registration_number;
+        elModalFounded.textContent = company.founded_date;
+        elModalRevenue.textContent = formatKoreanCurrency(company.revenue);
+        elModalEmployees.textContent = `${formatNumberWithCommas(company.employees)}명`;
+        elModalAddress.textContent = company.address;
+
+        if (company.website) {
+          elModalWeb.href = company.website;
+          elModalWeb.textContent = company.website.replace('https://', '');
+          elModalWeb.style.display = 'inline-block';
+        } else {
+          elModalWeb.style.display = 'none';
+        }
+
+        elCompanyModal.classList.add('show');
+        document.body.style.overflow = 'hidden'; // 뒷배경 스크롤 방지
+      }
+
+      // 7. 모달 비활성화
+      function closeCompanyDetail() {
+        elCompanyModal.classList.remove('show');
+        document.body.style.overflow = ''; // 스크롤 복구
+      }
+
+
+      // ========================================================
+      // 이벤트 리스너 통합 등록
+      // ========================================================
+
+      // 필터 영역 토글 제어
+      elFilterToggleBtn.addEventListener('click', () => {
+        const isOpen = elFiltersPanel.classList.toggle('show');
+        elFilterToggleBtn.classList.toggle('active', isOpen);
+      });
+
+      // 검색 인풋 핸들러
+      elSearchInput.addEventListener('input', () => {
+        performSearch();
+        updateSuggestions();
+      });
+
+      // 실시간 포커스 진입 시에도 제안 리스트 체크
+      elSearchInput.addEventListener('focus', () => {
+        updateSuggestions();
+      });
+
+      // 외부 스페이스 클릭 시 자동완성 패널 숨김 처리
+      document.addEventListener('click', (e) => {
+        if (!elSearchInput.contains(e.target) && !elSuggestionsPanel.contains(e.target)) {
+          elSuggestionsPanel.classList.remove('show');
+        }
+      });
+
+      // 슬라이더 변경 감지 및 동적 숫자 표시 업데이트
+      elRevenueFilter.addEventListener('input', () => {
+        const val = parseInt(elRevenueFilter.value, 10);
+        elRevenueVal.textContent = val === 0 ? '전체' : formatKoreanCurrency(val);
+        performSearch();
+      });
+
+      // 임직원 수 변경 감지
+      elEmployeesFilter.addEventListener('input', () => {
+        const val = parseInt(elEmployeesFilter.value, 10);
+        elEmployeesVal.textContent = val === 0 ? '전체' : `${val}명 이상`;
+        performSearch();
+      });
+
+      // 업종 카테고리 필터 변경 핸들러
+      elCategoryFilter.addEventListener('change', performSearch);
+
+      // 필터 조건 완전 초기화
+      elResetFiltersBtn.addEventListener('click', () => {
+        elCategoryFilter.value = '';
+        elRevenueFilter.value = 0;
+        elRevenueVal.textContent = '전체';
+        elEmployeesFilter.value = 0;
+        elEmployeesVal.textContent = '전체';
+        elSearchInput.value = '';
+        
+        performSearch();
+      });
+
+      // 모달 닫기 제어
+      elModalCloseBtn.addEventListener('click', closeCompanyDetail);
+
+      elCompanyModal.addEventListener('click', (e) => {
+        if (e.target === elCompanyModal) {
+          closeCompanyDetail();
+        }
+      });
+
+      // ESC 버튼 누르면 상세 모달 닫힘 지원 (UX 디테일)
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeCompanyDetail();
+          elSuggestionsPanel.classList.remove('show');
+        }
+      });
+
+      // 모바일 사이드바 드로어 토글 제어
+      if (elMobileMenuToggle && elNavDrawer) {
+        elMobileMenuToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          elNavDrawer.classList.toggle('open');
+        });
+
+        // 드로어 밖을 클릭하면 드로어 닫힘 지원 (UX 디테일)
+        document.addEventListener('click', (e) => {
+          if (elNavDrawer.classList.contains('open') && !elNavDrawer.contains(e.target) && !elMobileMenuToggle.contains(e.target)) {
+            elNavDrawer.classList.remove('open');
+          }
+        });
+
+        // 드로어 내부 메뉴 아이템 클릭 시 닫기
+        const elNavItems = elNavDrawer.querySelectorAll('.nav-item');
+        elNavItems.forEach(item => {
+          item.addEventListener('click', () => {
+            elNavDrawer.classList.remove('open');
+          });
+        });
+      }
+
+
+      // ========================================================
+      // 대시보드 애플리케이션 초기화 구동
+      // ========================================================
+      async function initDashboard() {
+        await initializeCategories();
+        await performSearch();
+      }
+
+      initDashboard();
+    </script>
+  </body>
+</html>
